@@ -1,3 +1,4 @@
+from django.http import Http404
 from django.shortcuts import render
 
 DATA = {
@@ -19,7 +20,25 @@ DATA = {
     # можете добавить свои рецепты ;)
 }
 
-# Напишите ваш обработчик. Используйте DATA как источник данных
+def calculate_ingredients(request, recipe_name):
+    servings = request.GET.get('servings', 1)
+
+    recipe_data = DATA.get(recipe_name)
+    if not recipe_data:
+        raise Http404('Рецепта нет в списке')
+
+    context = {
+        'recipe': {
+            ingredient: amount * float(servings)
+            for ingredient, amount in recipe_data.items()
+        }
+    }
+    return render(request, 'calculator/index.html', context)
+
+
+
+
+
 # Результат - render(request, 'calculator/index.html', context)
 # В качестве контекста должен быть передан словарь с рецептом:
 # context = {

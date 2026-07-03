@@ -1,5 +1,5 @@
 import os
-from datetime import time
+from datetime import datetime
 
 from django.http import HttpResponse
 from django.shortcuts import render, reverse
@@ -26,7 +26,7 @@ def home_view(request):
 def time_view(request):
     # обратите внимание – здесь HTML шаблона нет, 
     # возвращается просто текст
-    current_time = time()
+    current_time = datetime.now().time()
     msg = f'Текущее время: {current_time}'
     return HttpResponse(msg)
 
@@ -36,4 +36,4 @@ def workdir_view(request):
     # который возвращает список файлов в рабочей 
     # директории
     files_list = os.listdir()
-    return HttpResponse(', '.join(files_list))
+    return HttpResponse('\n'.join(files_list))
