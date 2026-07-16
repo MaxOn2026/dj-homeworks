@@ -16,9 +16,10 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
-from books.views import books_view
+from books.views import books_view, book_by_date_view
 
 urlpatterns = [
-    path('', books_view, name='books'),
+    path('books/', books_view, name='books'),
+    path('book_view/<str:pub_date>/', book_by_date_view, name='book_view'),
     path('admin/', admin.site.urls),
 ]

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Книги за {{ current_date|date:"d.m.Y" }}{% endblock %}
+{% block content %}
+    <div class="container">
+        <div class="header">
+            <h1><a href="/books">Каталог</a></h1>
+        </div>
+        <div class="row">
+            {% for book in books %}
+                <div class="book col-md-4">
+                    <h2>{{ book.name }}</h2>
+                    <p>Автор: {{ book.author }}</p>
+                    <p>Дата публикации: {{ book.pub_date }}</p>
+                </div>
+            {% empty %}
+                <p>На эту дату книг пока нет.</p>
+            {% endfor %}
+        </div>
+        <nav>
+            {% if prev_date %}
+                <a href="{% url 'book_view' prev_date %}">← {{ prev_date|date:"d.m.Y" }}</a>
+            {% else %}
+                <span>Нет предыдущей даты</span>
+            {% endif %}
+
+            <span>—</span>
+
+            {% if next_date %}
+                <a href="{% url 'book_view' next_date %}">{{ next_date|date:"d.m.Y" }} →</a>
+            {% else %}
+                <span>Нет следующей даты</span>
+            {% endif %}
+        </nav>
+    </div>
+{% endblock %}
